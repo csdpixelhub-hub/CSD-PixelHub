@@ -384,7 +384,7 @@ $('#whyGrid').innerHTML = why.map(w=>`<article class="card reveal"><div class="i
 const contacts = [
  ["WhatsApp", CONFIG.whatsapp, "+91 9043297248", v=>`https://wa.me/${v}`, v=>'+'+v, '<path d="M3 21l1.700-5A9 9 0 1 1 8 19.500z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2.500z"/>'],
  ["Email", CONFIG.email, "csdpixelhub@gmail.com", v=>`mailto:${v}`, v=>v, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],
- ["Instagram", CONFIG.instagram, "@m_r__sara___31", v=>`https://instagram.com/${v}`, v=>'@'+v, '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/>']
+ ["Instagram", CONFIG.instagram, "m_r___sara____31", v=>`https://instagram.com/${v}`, v=>'@'+v, '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/>']
 ];
 $$('[data-contacts]').forEach(ul => ul.innerHTML = contacts.map(([n,v,ph,url,show,d])=>`<li><a ${v?`href="${url(v)}" target="_blank" rel="noopener"`:''}><div class="ico" style="width:44px;height:44px">${icon(d)}</div><span><small>${n}</small>${v?show(v):ph}</span></a></li>`).join(''));
 
