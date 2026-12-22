@@ -345,9 +345,9 @@ select option{background:#04141f}
 <script>
 /* ===== EDIT YOUR DETAILS HERE ===== */
 const CONFIG = {
-  whatsapp: "9043297248",          // country code + number, digits only, e.g. 91XXXXXXXXXX
+  contact: "9043297248",          // country code + number, digits only, e.g. 91XXXXXXXXXX
   email: "csdpixelhub@gmail.com",             // e.g. your business email
-  instagram: "",         // username only, without @
+  instagram: "m_r___sara____31",         // username only, without @
   enquiryEndpoint: "https://formspree.io/f/xvkrwejo",   // form service URL that accepts a JSON POST
   feedbackEndpoint: "https://formspree.io/f/xoewkgoz"   // can be the same kind of URL
 };
@@ -382,7 +382,7 @@ $('#whyGrid').innerHTML = why.map(w=>`<article class="card reveal"><div class="i
 
 /* Contact links */
 const contacts = [
- ["WhatsApp", CONFIG.whatsapp, "+91 9043297248", v=>`https://wa.me/${v}`, v=>'+'+v, '<path d="M3 21l1.700-5A9 9 0 1 1 8 19.500z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2.500z"/>'],
+ ["contact", CONFIG.contact, "+91 9043297248", v=>`https://wa.me/${v}`, v=>'+'+v, '<path d="M3 21l1.700-5A9 9 0 1 1 8 19.500z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2.500z"/>'],
  ["Email", CONFIG.email, "csdpixelhub@gmail.com", v=>`mailto:${v}`, v=>v, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],
  ["Instagram", CONFIG.instagram, "m_r___sara____31", v=>`https://instagram.com/${v}`, v=>'@'+v, '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/>']
 ];
@@ -447,7 +447,7 @@ function wire(form, endpoint, subject, success){
     const data = Object.fromEntries(new FormData(form));
     if(!endpoint){
       const text = subject+'\n'+Object.entries(data).map(([k,v])=>`${k}: ${v}`).join('\n');
-      const wa = CONFIG.whatsapp && `<a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}">Send on WhatsApp</a>`;
+      const wa = CONFIG.contact && `<a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.contact}?text=${encodeURIComponent(text)}">Send on contact</a>`;
       const mail = CONFIG.email && `<a class="btn" href="mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}">Send by Email</a>`;
       say('warn', `<strong>Not sent yet.</strong> Online submission is not connected. ${wa||mail ? 'Send your details using a button below.' : 'Copy your details and keep them until our contact details are published.'}<div class="actions">${wa||''}${mail||''}<button type="button" class="btn copy">Copy details</button></div>`);
       box.querySelector('.copy').onclick = async ev => {
